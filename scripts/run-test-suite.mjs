@@ -752,7 +752,7 @@ async function runTestSuite() {
     const totalRegistered = allGuests.length;
     const checkedInCount = allGuests.filter((g) => g.attendanceStatus === 'CHECKED_IN').length;
     const notArrivedCount = totalRegistered - checkedInCount;
-    const capacity = 127;
+    const capacity = 130;
     const remainingSlots = Math.max(0, capacity - totalRegistered);
 
     if (checkedInCount + notArrivedCount === totalRegistered) {
@@ -1116,11 +1116,11 @@ async function runTestSuite() {
   }
 
   // -------------------------------------------------------------
-  // TEST SECTION 12: Maximum Guest Capacity Enforcement (127 Max)
+  // TEST SECTION 12: Maximum Guest Capacity Enforcement (130 Max)
   // -------------------------------------------------------------
-  console.log('\n--- Section 12: Maximum Guest Capacity Enforcement (127 Max) ---');
+  console.log('\n--- Section 12: Maximum Guest Capacity Enforcement (130 Max) ---');
   try {
-    const MAX_CAPACITY = 127;
+    const MAX_CAPACITY = 130;
     const beforeSnap = await getDocs(collection(db, 'guests'));
     const existingCount = beforeSnap.size;
     const slotsToFill = MAX_CAPACITY - existingCount;
@@ -1147,8 +1147,8 @@ async function runTestSuite() {
       return gRef.id;
     };
 
-    // Bulk fill up to 125 guests via writeBatch, then test 126th, 127th, and 128th individually
-    const batchFillCount = Math.max(0, slotsToFill - 2);
+    // Bulk fill up to 127 guests via writeBatch, then test 128th, 129th, 130th, and 131st individually
+    const batchFillCount = Math.max(0, slotsToFill - 3);
     if (batchFillCount > 0) {
       const capBatch = writeBatch(db);
       for (let i = 0; i < batchFillCount; i++) {
@@ -1169,39 +1169,48 @@ async function runTestSuite() {
       await capBatch.commit();
     }
 
-    // 126th guest MUST be accepted
-    await createGuestWithCapCheck('ضيف السعة 126');
-    const snap126 = await getDocs(collection(db, 'guests'));
-    if (snap126.size === 126) {
-      pass('Guest #126 accepted (exceeds old limit of 125)');
+    // 128th guest MUST be accepted (exceeds previous limit of 127)
+    await createGuestWithCapCheck('ضيف السعة 128');
+    const snap128 = await getDocs(collection(db, 'guests'));
+    if (snap128.size === 128) {
+      pass('Guest #128 accepted (exceeds previous limit of 127)');
     } else {
-      fail('Guest #126 acceptance', `Expected 126 guests, got ${snap126.size}`);
+      fail('Guest #128 acceptance', `Expected 128 guests, got ${snap128.size}`);
     }
 
-    // 127th guest MUST be accepted
-    await createGuestWithCapCheck('ضيف السعة 127');
-    const snap127 = await getDocs(collection(db, 'guests'));
-    if (snap127.size === 127) {
-      pass('Guest #127 accepted (exact maximum capacity reached)');
+    // 129th guest MUST be accepted
+    await createGuestWithCapCheck('ضيف السعة 129');
+    const snap129 = await getDocs(collection(db, 'guests'));
+    if (snap129.size === 129) {
+      pass('Guest #129 accepted');
     } else {
-      fail('Guest #127 acceptance', `Expected 127 guests, got ${snap127.size}`);
+      fail('Guest #129 acceptance', `Expected 129 guests, got ${snap129.size}`);
     }
 
-    // 128th guest MUST be rejected
-    let guest128Rejected = false;
+    // 130th guest MUST be accepted
+    await createGuestWithCapCheck('ضيف السعة 130');
+    const snap130 = await getDocs(collection(db, 'guests'));
+    if (snap130.size === 130) {
+      pass('Guest #130 accepted (exact maximum capacity reached)');
+    } else {
+      fail('Guest #130 acceptance', `Expected 130 guests, got ${snap130.size}`);
+    }
+
+    // 131st guest MUST be rejected
+    let guest131Rejected = false;
     try {
-      await createGuestWithCapCheck('ضيف مرفوض 128');
+      await createGuestWithCapCheck('ضيف مرفوض 131');
     } catch (err) {
-      if (err.message.includes('127')) {
-        guest128Rejected = true;
+      if (err.message.includes('130')) {
+        guest131Rejected = true;
       }
     }
 
     const snapFinal = await getDocs(collection(db, 'guests'));
-    if (guest128Rejected && snapFinal.size === 127) {
-      pass('Guest #128 strictly rejected and total count remains capped at 127');
+    if (guest131Rejected && snapFinal.size === 130) {
+      pass('Guest #131 strictly rejected and total count remains capped at 130');
     } else {
-      fail('Guest #128 rejection', `Rejected=${guest128Rejected}, Final count=${snapFinal.size}`);
+      fail('Guest #131 rejection', `Rejected=${guest131Rejected}, Final count=${snapFinal.size}`);
     }
   } catch (err) {
     fail('Section 12 Exception', err);

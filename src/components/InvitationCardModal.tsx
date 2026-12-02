@@ -295,27 +295,23 @@ export const InvitationCardModal: React.FC<InvitationCardModalProps> = ({
         ctx.font = '600 24px Cairo, Tajawal, sans-serif';
         ctx.fillText('الساعة ٧:٠٠ مساءً', 540, 595);
 
-        ctx.fillStyle = PALETTE.burgundy;
-        ctx.font = '600 23px Amiri, Cairo, Tajawal, sans-serif';
-        ctx.fillText(EVENT_DETAILS.brideEntranceAr, 540, 632);
-
         // 8. Venue (Arabic in Olive & English in Dark Charcoal)
         ctx.fillStyle = PALETTE.olive;
         ctx.font = '600 26px Cairo, sans-serif';
-        ctx.fillText('النرجس — فندق والدورف أستوريا، الكويت', 540, 678);
+        ctx.fillText('النرجس — فندق والدورف أستوريا، الكويت', 540, 650);
 
         ctx.fillStyle = PALETTE.charcoalMuted;
         ctx.font = 'bold 19px Outfit, sans-serif';
         ctx.direction = 'ltr';
-        ctx.fillText('AL NARJIS — WALDORF ASTORIA, KUWAIT', 540, 710);
+        ctx.fillText('AL NARJIS — WALDORF ASTORIA, KUWAIT', 540, 685);
         ctx.direction = 'rtl';
 
         // Thin separator line
         ctx.strokeStyle = 'rgba(102, 112, 68, 0.45)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(260, 738);
-        ctx.lineTo(820, 738);
+        ctx.moveTo(260, 725);
+        ctx.lineTo(820, 725);
         ctx.stroke();
 
         // 9. QR Code Image centered
@@ -546,9 +542,6 @@ export const InvitationCardModal: React.FC<InvitationCardModalProps> = ({
             <div className="text-xs text-charcoal-700 font-medium my-2">
               <div>{EVENT_DETAILS.dateFormattedAr}</div>
               <div className="text-burgundy-800 font-bold">الساعة {EVENT_DETAILS.timeFormattedAr}</div>
-              <div className="text-burgundy-800 font-arabic font-semibold text-xs sm:text-[13px] mt-1 leading-relaxed">
-                {EVENT_DETAILS.brideEntranceAr}
-              </div>
               <div className="text-[11px] text-olive-800 font-semibold mt-1">
                 {EVENT_DETAILS.venueAr} — {EVENT_DETAILS.hotelAr}
               </div>

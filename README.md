@@ -13,7 +13,7 @@ A production-ready, luxury event invitation and entrance check-in application bu
 - **Time:** 7:00 PM (الساعة ٧:٠٠ مساءً)
 - **Time Zone:** `Asia/Kuwait` (+03:00)
 - **Venue:** النرجس — والدورف أستوريا، الكويت (AL NARJIS — WALDORF ASTORIA, Kuwait)
-- **Guest Capacity:** 127 guests
+- **Guest Capacity:** 130 guests
 - **Phone Country Code:** `+965` (Kuwait)
 
 ---
@@ -22,7 +22,7 @@ A production-ready, luxury event invitation and entrance check-in application bu
 
 ### 1. Dashboard (Tab 1 — لوحة التحكم)
 - **Live Event Metrics:** Calculated strictly from real database records:
-  - Total Guest Capacity (127)
+  - Total Guest Capacity (130)
   - Registered Guests
   - Remaining Available Slots
   - Invitations Issued vs. Pending Generation
@@ -39,7 +39,7 @@ A production-ready, luxury event invitation and entrance check-in application bu
 ### 2. Guest Management & QR Generator (Tab 2 — إدارة الضيوف وتوليد الرموز)
 - **Single-Field Arabic Guest Name:** Full support for formal Kuwaiti honorifics (الشيخ, معالي, د., etc.) and nicknames without splitting names into first/last.
 - **Kuwait Phone Validation:** Normalizes 8-digit mobile numbers (`+965XXXXXXXX`). Phone is optional.
-- **Capacity Safeguard:** Strictly prevents registration beyond 127 active guests.
+- **Capacity Safeguard:** Strictly prevents registration beyond 130 active guests.
 - **Cryptographic QR Tokens:** Unpredictable high-entropy tokens (`SA26-[HEX]`), stored with SHA-256 hash. Reissuing invalidates any previous token.
 - **High-Resolution Downloadable Card:** Canvas-rendered luxury Arabic invitation (1080x1500 px, gold ornate borders, Arabic calligraphy header, couple names, venue, guest name, and crisp QR code).
 - **Multi-Channel Sharing:**

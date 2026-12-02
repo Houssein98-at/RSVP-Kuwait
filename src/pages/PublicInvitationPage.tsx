@@ -107,9 +107,6 @@ export const PublicInvitationPage: React.FC = () => {
               <Clock className="w-3.5 h-3.5 text-olive-600" />
               <span>الساعة {EVENT_DETAILS.timeFormattedAr}</span>
             </div>
-            <p className="text-burgundy-800 font-arabic font-semibold text-xs sm:text-[13px] pt-0.5 leading-relaxed">
-              {EVENT_DETAILS.brideEntranceAr}
-            </p>
             <div className="flex items-center justify-center gap-1.5 text-charcoal-600 text-[11px]">
               <MapPin className="w-3.5 h-3.5 text-olive-600" />
               <span>{EVENT_DETAILS.venueAr} — {EVENT_DETAILS.hotelAr}، الكويت</span>
