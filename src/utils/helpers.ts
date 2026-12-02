@@ -1,4 +1,5 @@
 import confetti from 'canvas-confetti';
+import { EVENT_DETAILS } from './constants';
 
 /**
  * Normalizes Kuwait phone numbers.
@@ -236,6 +237,7 @@ export function buildWhatsAppMessage(
 
 📅 الثلاثاء 29 ديسمبر 2026
 ⏰ الساعة ٧:٠٠ مساءً
+✨ ${EVENT_DETAILS.brideEntranceAr}
 📍 قاعة النرجس — فندق والدورف أستوريا، الكويت
 
 🎫 رابط بطاقة الدعوة ورمز الدخول الخاص بكم:

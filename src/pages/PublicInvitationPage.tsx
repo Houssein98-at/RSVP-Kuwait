@@ -6,7 +6,7 @@ import { validateToken } from '../services/firestore';
 import { Calendar, MapPin, Clock, ShieldCheck, Heart } from 'lucide-react';
 import { MeetHubFooter } from '../components/MeetHubFooter';
 import { QrCardBackground, QURAN_VERSE_TEXT } from '../components/QrCardBackground';
-import { getEventCountdown, buildGoogleCalendarUrl } from '../utils/helpers';
+import { getEventCountdown } from '../utils/helpers';
 
 export const PublicInvitationPage: React.FC = () => {
   const { token } = useParams<{ token: string }>();
@@ -98,7 +98,7 @@ export const PublicInvitationPage: React.FC = () => {
           </h1>
 
           {/* Event Time & Location Details */}
-          <div className="space-y-1.5 text-xs text-charcoal-700 font-medium my-4 p-3 rounded-xl border border-burgundy-300/60">
+          <div className="space-y-1.5 text-xs text-charcoal-700 font-medium my-4 p-3 rounded-xl border border-burgundy-300/60" dir="rtl">
             <div className="flex items-center justify-center gap-1.5 font-bold text-charcoal-900">
               <Calendar className="w-3.5 h-3.5 text-olive-600" />
               <span>{EVENT_DETAILS.dateFormattedAr}</span>
@@ -107,6 +107,9 @@ export const PublicInvitationPage: React.FC = () => {
               <Clock className="w-3.5 h-3.5 text-olive-600" />
               <span>الساعة {EVENT_DETAILS.timeFormattedAr}</span>
             </div>
+            <p className="text-burgundy-800 font-arabic font-semibold text-xs sm:text-[13px] pt-0.5 leading-relaxed">
+              {EVENT_DETAILS.brideEntranceAr}
+            </p>
             <div className="flex items-center justify-center gap-1.5 text-charcoal-600 text-[11px]">
               <MapPin className="w-3.5 h-3.5 text-olive-600" />
               <span>{EVENT_DETAILS.venueAr} — {EVENT_DETAILS.hotelAr}، الكويت</span>

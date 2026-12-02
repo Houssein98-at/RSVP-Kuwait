@@ -192,7 +192,8 @@ export const CSVImportModal: React.FC<CSVImportModalProps> = ({
                 {language === 'ar' ? 'استيراد كشف الضيوف من ملف (CSV)' : 'Bulk Guest Import from CSV'}
               </h3>
               <p className="text-[11px] text-beige-300/80">
-                {language === 'ar' ? 'السعة المتبقية:' : 'Remaining capacity:'} {remainingCapacity} {language === 'ar' ? 'من أصل 125' : 'of 125'}
+                {language === 'ar' ? 'السعة المتبقية:' : 'Remaining capacity:'} {remainingCapacity}{' '}
+                {language === 'ar' ? `من أصل ${EVENT_DETAILS.capacity}` : `of ${EVENT_DETAILS.capacity}`}
               </p>
             </div>
           </div>

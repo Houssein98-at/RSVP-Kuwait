@@ -752,7 +752,7 @@ async function runTestSuite() {
     const totalRegistered = allGuests.length;
     const checkedInCount = allGuests.filter((g) => g.attendanceStatus === 'CHECKED_IN').length;
     const notArrivedCount = totalRegistered - checkedInCount;
-    const capacity = 125;
+    const capacity = 127;
     const remainingSlots = Math.max(0, capacity - totalRegistered);
 
     if (checkedInCount + notArrivedCount === totalRegistered) {
@@ -1113,6 +1113,98 @@ async function runTestSuite() {
     }
   } catch (err) {
     fail('Section 11 Exception', err);
+  }
+
+  // -------------------------------------------------------------
+  // TEST SECTION 12: Maximum Guest Capacity Enforcement (127 Max)
+  // -------------------------------------------------------------
+  console.log('\n--- Section 12: Maximum Guest Capacity Enforcement (127 Max) ---');
+  try {
+    const MAX_CAPACITY = 127;
+    const beforeSnap = await getDocs(collection(db, 'guests'));
+    const existingCount = beforeSnap.size;
+    const slotsToFill = MAX_CAPACITY - existingCount;
+
+    // Helper mirroring createGuest capacity check in src/services/firestore.ts
+    const createGuestWithCapCheck = async (guestName) => {
+      const snap = await getDocs(collection(db, 'guests'));
+      if (snap.size >= MAX_CAPACITY) {
+        throw new Error(`تم الوصول إلى السعة القصوى المحددة (${MAX_CAPACITY} ضيف)`);
+      }
+      const gRef = doc(collection(db, 'guests'));
+      await setDoc(gRef, {
+        id: gRef.id,
+        eventId: 'sara-abdullah-wedding-2026',
+        sourceGuestNumber: snap.size + 1,
+        guestName,
+        phone: '',
+        notes: '',
+        invitationStatus: 'NOT_GENERATED',
+        attendanceStatus: 'NOT_ARRIVED',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
+      return gRef.id;
+    };
+
+    // Bulk fill up to 125 guests via writeBatch, then test 126th, 127th, and 128th individually
+    const batchFillCount = Math.max(0, slotsToFill - 2);
+    if (batchFillCount > 0) {
+      const capBatch = writeBatch(db);
+      for (let i = 0; i < batchFillCount; i++) {
+        const gRef = doc(collection(db, 'guests'));
+        capBatch.set(gRef, {
+          id: gRef.id,
+          eventId: 'sara-abdullah-wedding-2026',
+          sourceGuestNumber: existingCount + i + 1,
+          guestName: `ضيف اختبار السعة ${existingCount + i + 1}`,
+          phone: '',
+          notes: '',
+          invitationStatus: 'NOT_GENERATED',
+          attendanceStatus: 'NOT_ARRIVED',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        });
+      }
+      await capBatch.commit();
+    }
+
+    // 126th guest MUST be accepted
+    await createGuestWithCapCheck('ضيف السعة 126');
+    const snap126 = await getDocs(collection(db, 'guests'));
+    if (snap126.size === 126) {
+      pass('Guest #126 accepted (exceeds old limit of 125)');
+    } else {
+      fail('Guest #126 acceptance', `Expected 126 guests, got ${snap126.size}`);
+    }
+
+    // 127th guest MUST be accepted
+    await createGuestWithCapCheck('ضيف السعة 127');
+    const snap127 = await getDocs(collection(db, 'guests'));
+    if (snap127.size === 127) {
+      pass('Guest #127 accepted (exact maximum capacity reached)');
+    } else {
+      fail('Guest #127 acceptance', `Expected 127 guests, got ${snap127.size}`);
+    }
+
+    // 128th guest MUST be rejected
+    let guest128Rejected = false;
+    try {
+      await createGuestWithCapCheck('ضيف مرفوض 128');
+    } catch (err) {
+      if (err.message.includes('127')) {
+        guest128Rejected = true;
+      }
+    }
+
+    const snapFinal = await getDocs(collection(db, 'guests'));
+    if (guest128Rejected && snapFinal.size === 127) {
+      pass('Guest #128 strictly rejected and total count remains capped at 127');
+    } else {
+      fail('Guest #128 rejection', `Rejected=${guest128Rejected}, Final count=${snapFinal.size}`);
+    }
+  } catch (err) {
+    fail('Section 12 Exception', err);
   }
 
   // -------------------------------------------------------------

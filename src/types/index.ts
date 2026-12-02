@@ -14,6 +14,7 @@ export interface EventDetails {
   time: string; // "19:00"
   timeFormattedAr: string; // "٧:٠٠ مساءً"
   timeFormattedEn: string; // "7:00 PM"
+  brideEntranceAr: string; // "دخول العروس الساعة الثامنة والنصف مساءً"
   dateFormattedAr: string; // "الثلاثاء 29 ديسمبر 2026"
   dateFormattedEn: string; // "Tuesday, 29 December 2026"
   timeZone: string; // "Asia/Kuwait"
@@ -22,7 +23,7 @@ export interface EventDetails {
   venueEn: string; // "AL NARJIS"
   hotelEn: string; // "WALDORF ASTORIA"
   country: string; // "Kuwait"
-  capacity: number; // 125
+  capacity: number; // 127
   phoneCountryCode: string; // "+965"
   targetDateTimeIso?: string; // "2026-12-29T19:00:00+03:00"
   targetTimestamp?: number; // 1798560000000

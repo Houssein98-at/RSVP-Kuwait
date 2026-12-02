@@ -158,7 +158,7 @@ export function subscribeToRecentArrivals(
 }
 
 /**
- * Create a new guest with capacity validation (125 max)
+ * Create a new guest with capacity validation (127 max)
  */
 export async function createGuest(
   data: { guestName: string; phone?: string; notes?: string },
