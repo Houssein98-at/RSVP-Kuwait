@@ -22,7 +22,7 @@ export interface EventDetails {
   venueEn: string; // "AL NARJIS"
   hotelEn: string; // "WALDORF ASTORIA"
   country: string; // "Kuwait"
-  capacity: number; // 130
+  capacity: number; // 150
   phoneCountryCode: string; // "+965"
   targetDateTimeIso?: string; // "2026-12-29T19:00:00+03:00"
   targetTimestamp?: number; // 1798560000000
@@ -69,7 +69,7 @@ export interface AdminUser {
   createdAt?: string;
 }
 
-export type AuditLogType = 
+export type AuditLogType =
   | 'CHECK_IN'
   | 'CHECK_IN_REVERSED'
   | 'INVITATION_GENERATED'

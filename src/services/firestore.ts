@@ -73,7 +73,7 @@ export function subscribeToGuests(
 ): Unsubscribe {
   if (!db) {
     callback([]);
-    return () => {};
+    return () => { };
   }
 
   const guestsCol = collection(db, 'guests');
@@ -120,7 +120,7 @@ export function subscribeToRecentArrivals(
 ): Unsubscribe {
   if (!db) {
     callback([]);
-    return () => {};
+    return () => { };
   }
 
   const guestsCol = collection(db, 'guests');
@@ -158,7 +158,7 @@ export function subscribeToRecentArrivals(
 }
 
 /**
- * Create a new guest with capacity validation (130 max)
+ * Create a new guest with capacity validation (150 max)
  */
 export async function createGuest(
   data: { guestName: string; phone?: string; notes?: string },

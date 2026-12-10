@@ -13,7 +13,7 @@ A production-ready, luxury event invitation and entrance check-in application bu
 - **Time:** 7:00 PM (الساعة ٧:٠٠ مساءً)
 - **Time Zone:** `Asia/Kuwait` (+03:00)
 - **Venue:** النرجس — والدورف أستوريا، الكويت (AL NARJIS — WALDORF ASTORIA, Kuwait)
-- **Guest Capacity:** 130 guests
+- **Guest Capacity:** 150 guests
 - **Phone Country Code:** `+965` (Kuwait)
 
 ---
@@ -22,7 +22,7 @@ A production-ready, luxury event invitation and entrance check-in application bu
 
 ### 1. Dashboard (Tab 1 — لوحة التحكم)
 - **Live Event Metrics:** Calculated strictly from real database records:
-  - Total Guest Capacity (130)
+  - Total Guest Capacity (150)
   - Registered Guests
   - Remaining Available Slots
   - Invitations Issued vs. Pending Generation

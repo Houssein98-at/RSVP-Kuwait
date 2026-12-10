@@ -1120,7 +1120,7 @@ async function runTestSuite() {
   // -------------------------------------------------------------
   console.log('\n--- Section 12: Maximum Guest Capacity Enforcement (130 Max) ---');
   try {
-    const MAX_CAPACITY = 130;
+    const MAX_CAPACITY = 150;
     const beforeSnap = await getDocs(collection(db, 'guests'));
     const existingCount = beforeSnap.size;
     const slotsToFill = MAX_CAPACITY - existingCount;
