@@ -10,6 +10,8 @@ export const EVENT_DETAILS: EventDetails = {
   time: '19:00',
   timeFormattedAr: '٧:٠٠ مساءً',
   timeFormattedEn: '7:00 PM',
+  brideEntranceAr: 'دخلة العروس الساعة ٨:٣٠ مساءً',
+  brideEntranceEn: "Bride's Entrance at 8:30 PM",
   dateFormattedAr: 'الثلاثاء 29 ديسمبر 2026',
   dateFormattedEn: 'Tuesday, 29 December 2026',
   timeZone: 'Asia/Kuwait',

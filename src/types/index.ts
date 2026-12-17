@@ -14,6 +14,8 @@ export interface EventDetails {
   time: string; // "19:00"
   timeFormattedAr: string; // "٧:٠٠ مساءً"
   timeFormattedEn: string; // "7:00 PM"
+  brideEntranceAr: string; // "دخلة العروس الساعة ٨:٣٠ مساءً"
+  brideEntranceEn: string; // "Bride's Entrance at 8:30 PM"
   dateFormattedAr: string; // "الثلاثاء 29 ديسمبر 2026"
   dateFormattedEn: string; // "Tuesday, 29 December 2026"
   timeZone: string; // "Asia/Kuwait"
